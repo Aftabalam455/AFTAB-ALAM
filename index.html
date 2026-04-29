@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Student Library Zone – Majhawaliya</title>
+<meta name="description" content="The Student Library Zone – Majhawaliya, Vijayipur Road, Near Hanuman Mandir. Call 8540060992">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Segoe UI',Arial,sans-serif;background:#f5f6fa;color:#222;line-height:1.6}
+
+  /* ── NAV ── */
+  nav{background:#1a3a5c;padding:0 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;position:sticky;top:0;z-index:999;box-shadow:0 2px 12px rgba(0,0,0,.25)}
+  .logo{display:flex;align-items:center;gap:10px;padding:12px 0}
+  .logo-icon{width:40px;height:40px;background:#e8b84b;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+  .logo-text{color:#fff;font-size:13px;font-weight:600;line-height:1.35}
+  .logo-text span{display:block;font-size:11px;color:#a8c4e0;font-weight:400}
+  .nav-links{display:flex;gap:2px;flex-wrap:wrap}
+  .nav-links a{color:#a8c4e0;text-decoration:none;padding:8px 12px;border-radius:7px;font-size:13px;cursor:pointer;transition:all .2s}
+  .nav-links a:hover,.nav-links a.active{background:rgba(255,255,255,.15);color:#fff}
+  .nav-call{display:flex;align-items:center;gap:8px;padding:8px 0}
+  .nav-call a{background:#e8b84b;color:#1a2840;padding:7px 14px;border-radius:7px;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+
+  /* ── NOTICE BAR ── */
+  .notice{background:#e8b84b;padding:8px 20px;text-align:center;font-size:13px;color:#1a2840;font-weight:500}
+
+  /* ── HERO ── */
+  .hero{background:#1a3a5c;padding:50px 20px 40px;text-align:center;color:#fff;border-bottom:4px solid #e8b84b}
+  .hero-badge{display:inline-block;background:#e8b84b;color:#1a2840;font-size:12px;font-weight:600;padding:4px 14px;border-radius:30px;margin-bottom:14px;letter-spacing:.5px}
+  .hero h1{font-size:28px;font-weight:700;margin-bottom:6px;line-height:1.3}
+  .hero h1 span{color:#e8b84b}
+  .hero-tagline{font-size:15px;color:#b8d4ec;margin-bottom:5px}
+  .hero-addr{font-size:13px;color:#e8b84b;margin-bottom:22px}
+  .hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .btn-gold{background:#e8b84b;color:#1a2840;border:none;padding:12px 26px;border-radius:9px;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;text-decoration:none;display:inline-block}
+  .btn-gold:hover{background:#d4a33a;transform:translateY(-2px)}
+  .btn-outline{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.4);padding:12px 26px;border-radius:9px;font-size:14px;cursor:pointer;transition:all .2s;text-decoration:none;display:inline-block}
+  .btn-outline:hover{border-color:#e8b84b;color:#e8b84b}
+
+  /* ── STATS ── */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:#fff;border-bottom:1px solid #e0e4ea}
+  .stat-item{padding:18px 12px;text-align:center;border-right:1px solid #e0e4ea}
+  .stat-item:last-child{border-right:none}
+  .stat-num{font-size:26px;font-weight:700;color:#1a3a5c}
+  .stat-label{font-size:11px;color:#888;margin-top:2px}
+
+  /* ── SECTIONS ── */
+  .section{padding:36px 20px;max-width:900px;margin:0 auto}
+  .section-title{font-size:22px;font-weight:700;margin-bottom:5px;color:#1a3a5c}
+  .section-sub{font-size:14px;color:#888;margin-bottom:22px}
+  .sec-divider{height:4px;width:50px;background:#e8b84b;border-radius:2px;margin-bottom:22px}
+
+  /* ── SERVICES ── */
+  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .svc-card{background:#fff;border-radius:12px;padding:20px;border:1px solid #e8ecf2;text-align:center;transition:all .25s}
+  .svc-card:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(0,0,0,.08);border-color:#1a3a5c}
+  .svc-icon{font-size:30px;margin-bottom:10px}
+  .svc-name{font-size:14px;font-weight:600;color:#1a3a5c;margin-bottom:4px}
+  .svc-name-hi{font-size:12px;color:#888;margin-bottom:5px}
+  .svc-desc{font-size:12px;color:#999}
+
+  /* ── CTA BANNER ── */
+  .cta-banner{background:#1a3a5c;border-radius:14px;padding:22px 24px;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 20px 30px}
+  .cta-banner h3{font-size:17px;font-weight:600;margin-bottom:4px}
+  .cta-banner .ph{font-size:26px;font-weight:700;color:#e8b84b}
+  .cta-banner p{font-size:12px;color:#a8c4e0;margin-top:3px}
+
+  /* ── PLANS ── */
+  .plans-wrap{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:24px}
+  .plan-card{background:#fff;border-radius:14px;padding:24px;border:1.5px solid #e0e4ea;position:relative;transition:all .25s}
+  .plan-card:hover{box-shadow:0 8px 24px rgba(0,0,0,.1)}
+  .plan-card.featured{border:2.5px solid #1a3a5c}
+  .plan-badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:#1a3a5c;color:#fff;font-size:11px;font-weight:600;padding:4px 14px;border-radius:30px;white-space:nowrap}
+  .plan-icon{font-size:32px;margin-bottom:10px}
+  .plan-name{font-size:18px;font-weight:700;color:#1a3a5c}
+  .plan-name-hi{font-size:13px;color:#888;margin-bottom:12px}
+  .plan-time{display:inline-flex;align-items:center;gap:5px;background:#e6f1fb;color:#185FA5;font-size:12px;font-weight:600;padding:4px 12px;border-radius:20px;margin-bottom:14px}
+  .plan-price{font-size:36px;font-weight:700;color:#1a3a5c;margin-bottom:4px}
+  .plan-price span{font-size:14px;color:#888;font-weight:400}
+  .plan-features{list-style:none;margin:14px 0;border-top:1px solid #f0f2f5;padding-top:14px}
+  .plan-features li{font-size:13px;color:#555;padding:5px 0;display:flex;align-items:center;gap:8px}
+  .plan-features li::before{content:"✓";color:#1a3a5c;font-weight:700;font-size:14px;flex-shrink:0}
+  .plan-btn{width:100%;padding:12px;border-radius:9px;border:2px solid #1a3a5c;background:transparent;color:#1a3a5c;font-size:14px;cursor:pointer;font-weight:600;transition:all .2s;margin-top:8px}
+  .plan-btn:hover{background:#1a3a5c;color:#fff}
+  .plan-btn.gold{background:#e8b84b;color:#1a2840;border-color:#e8b84b}
+  .plan-btn.gold:hover{background:#d4a33a}
+
+  /* ── PAYMENT ── */
+  .pay-box{background:#fff;border-radius:14px;padding:22px;border:1px solid #e0e4ea}
+  .pay-title{font-size:16px;font-weight:600;color:#1a3a5c;margin-bottom:14px}
+  .pay-methods{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+  .pay-method{background:#f5f8ff;border:1px solid #d0dcee;border-radius:9px;padding:12px 8px;text-align:center;cursor:pointer;font-size:12px;color:#1a3a5c;transition:all .2s;font-weight:500}
+  .pay-method:hover{border-color:#1a3a5c;background:#e6f1fb}
+  .pay-method .pm-icon{font-size:22px;display:block;margin-bottom:5px}
+  .pay-info{background:#e6f1fb;border-radius:9px;padding:12px 16px;font-size:13px;color:#185FA5;line-height:1.7}
+  .note-box{background:#fffbe6;border:1px solid #e8b84b;border-radius:10px;padding:14px 16px;font-size:13px;color:#7F6000;margin-top:16px;line-height:1.7}
+
+  /* ── REGISTRATION ── */
+  .reg-form{background:#fff;border-radius:14px;padding:26px;border:1px solid #e0e4ea}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .form-group{display:flex;flex-direction:column;gap:5px;margin-bottom:14px}
+  .form-group label{font-size:11px;color:#888;font-weight:600;text-transform:uppercase;letter-spacing:.4px}
+  .form-group input,.form-group select,.form-group textarea{padding:10px 14px;border-radius:8px;border:1.5px solid #dde2ea;background:#fafbfd;color:#222;font-size:13px;font-family:inherit;transition:border .2s}
+  .form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:#1a3a5c;background:#fff}
+  .required{color:#e53e3e}
+  .form-submit{width:100%;padding:14px;background:#1a3a5c;color:#fff;border:none;border-radius:9px;font-size:15px;cursor:pointer;font-weight:600;transition:all .2s;margin-top:6px;letter-spacing:.3px}
+  .form-submit:hover{background:#2563a0}
+  .form-submit:disabled{background:#93a8be;cursor:not-allowed}
+  .success-msg{background:#eaf3de;border:1.5px solid #7ec95a;border-radius:12px;padding:20px;text-align:center;margin-bottom:20px;display:none}
+  .success-msg .sm-icon{font-size:36px;margin-bottom:8px}
+  .success-msg h3{color:#2e7d32;font-size:17px;margin-bottom:4px}
+  .success-msg p{color:#3B6D11;font-size:13px}
+
+  /* ── CONTACT ── */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+  .contact-card{background:#fff;border:1px solid #e0e4ea;border-radius:12px;padding:16px;display:flex;gap:12px;align-items:flex-start;transition:all .25s}
+  .contact-card:hover{border-color:#1a3a5c;box-shadow:0 4px 14px rgba(0,0,0,.07)}
+  .cc-icon{width:40px;height:40px;border-radius:10px;background:#1a3a5c;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+  .cc-label{font-size:11px;color:#aaa;margin-bottom:3px;font-weight:600;text-transform:uppercase;letter-spacing:.3px}
+  .cc-val{font-size:14px;font-weight:600;color:#1a3a5c}
+  .cc-val2{font-size:12px;color:#888;margin-top:2px}
+  .hours-box{background:#fff;border-radius:12px;padding:20px;border:1px solid #e0e4ea;margin-bottom:18px}
+  .hours-title{font-size:16px;font-weight:600;color:#1a3a5c;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+  .hr-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f5f6fa;font-size:13px;color:#555}
+  .hr-row:last-child{border-bottom:none}
+  .open-b{background:#eaf3de;color:#2e7d32;font-size:12px;font-weight:600;padding:3px 12px;border-radius:20px}
+  .closed-b{background:#fce8e8;color:#c62828;font-size:12px;font-weight:600;padding:3px 12px;border-radius:20px}
+  .map-box{background:#fff;border-radius:12px;padding:24px;border:1px dashed #c8d2df;text-align:center}
+  .map-embed{width:100%;height:280px;border:none;border-radius:10px;margin-bottom:12px}
+
+  /* ── FOOTER ── */
+  footer{background:#1a3a5c;color:#a8c4e0;text-align:center;padding:24px 20px;font-size:13px;line-height:2}
+  footer strong{color:#e8b84b;font-size:15px;display:block;margin-bottom:4px}
+  footer a{color:#a8c4e0;text-decoration:none}
+  footer a:hover{color:#e8b84b}
+
+  /* ── TABS ── */
+  .tab-content{display:none}
+  .tab-content.active{display:block}
+
+  /* ── SCROLL TOP ── */
+  .scroll-top{position:fixed;bottom:24px;right:24px;background:#1a3a5c;color:#fff;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25);text-decoration:none;transition:all .2s;border:none}
+  .scroll-top:hover{background:#e8b84b;color:#1a2840}
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:600px){
+    .hero h1{font-size:20px}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .stat-item:nth-child(2){border-right:none}
+    .svc-grid{grid-template-columns:repeat(2,1fr)}
+    .plans-wrap{grid-template-columns:1fr}
+    .pay-methods{grid-template-columns:repeat(2,1fr)}
+    .contact-grid{grid-template-columns:1fr}
+    .form-row{grid-template-columns:1fr}
+    .cta-banner{flex-direction:column;text-align:center}
+    nav .nav-call{display:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ── -->
+<nav>
+  <div class="logo">
+    <div class="logo-icon">📚</div>
+    <div class="logo-text">
+      THE STUDENT LIBRARY ZONE
+      <span>स्टूडेंट लाइब्रेरी ज़ोन · Majhawaliya</span>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a class="active" onclick="showTab('home',this)">🏠 Home</a>
+    <a onclick="showTab('plans',this)">💳 Plans</a>
+    <a onclick="showTab('register',this)">📝 Register</a>
+    <a onclick="showTab('contact',this)">📞 Contact</a>
+  </div>
+  <div class="nav-call">
+    <a href="tel:8540060992">📞 8540060992</a>
+  </div>
+</nav>
+
+<!-- ── NOTICE BAR ── -->
+<div class="notice">
+  📢 Admissions Open! Morning Batch ₹600 | Evening Batch ₹450 &nbsp;·&nbsp; Call Now: <strong>8540060992</strong> &nbsp;·&nbsp; हनुमान मंदिर के पास, विजयीपुर रोड, मझवलिया
+</div>
+
+<!-- ══════════════ HOME ══════════════ -->
+<div id="home" class="tab-content active">
+
+  <div class="hero">
+    <div class="hero-badge">📖 Public Library · सार्वजनिक पुस्तकालय</div>
+    <h1><span>THE STUDENT</span> LIBRARY ZONE</h1>
+    <div class="hero-tagline">ज्ञान की ओर आपका स्वागत है · Welcome to the Zone of Knowledge</div>
+    <div class="hero-addr">📍 Majhawaliya, Vijayipur Road, Near Hanuman Mandir</div>
+    <div class="hero-btns">
+      <a class="btn-gold" onclick="showTab('register',document.querySelectorAll('.nav-links a')[2])">📝 Join Now · अभी जुड़ें</a>
+      <a class="btn-outline" onclick="showTab('plans',document.querySelectorAll('.nav-links a')[1])">💳 View Plans · योजनाएं देखें</a>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat-item">
+      <div class="stat-num">3000+</div>
+      <div class="stat-label">Books · पुस्तकें</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">500+</div>
+      <div class="stat-label">Members · सदस्य</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">6 AM</div>
+      <div class="stat-label">Opens · खुलता है</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">10 PM</div>
+      <div class="stat-label">Closes · बंद होता है</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Our Services · हमारी सेवाएं</div>
+    <div class="section-sub">Everything a student needs under one roof · हर छात्र की जरूरत यहाँ पूरी होती है</div>
+    <div class="sec-divider"></div>
+    <div class="svc-grid">
+      <div class="svc-card">
+        <div class="svc-icon">📖</div>
+        <div class="svc-name">Book Lending</div>
+        <div class="svc-name-hi">पुस्तक उधार</div>
+        <div class="svc-desc">Wide collection for all classes & competitive exams</div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">🎓</div>
+        <div class="svc-name">Study Room</div>
+        <div class="svc-name-hi">अध्ययन कक्ष</div>
+        <div class="svc-desc">Quiet, peaceful and comfortable study space</div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">🗞️</div>
+        <div class="svc-name">Newspapers</div>
+        <div class="svc-name-hi">समाचारपत्र</div>
+        <div class="svc-desc">Daily Hindi & English newspapers available</div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">💡</div>
+        <div class="svc-name">24/7 Light & Fan</div>
+        <div class="svc-name-hi">बिजली · पंखा</div>
+        <div class="svc-desc">Fully electrified, comfortable environment</div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">📝</div>
+        <div class="svc-name">Competitive Exams</div>
+        <div class="svc-name-hi">प्रतियोगिता परीक्षा</div>
+        <div class="svc-desc">BPSC, SSC, Railway, UPSC & more books</div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">🔒</div>
+        <div class="svc-name">Safe & Secure</div>
+        <div class="svc-name-hi">सुरक्षित वातावरण</div>
+        <div class="svc-desc">CCTV monitored, safe for all students</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-banner">
+    <div>
+      <h3>📞 Call or WhatsApp Us Anytime · कभी भी कॉल करें</h3>
+      <div class="ph">8540060992</div>
+      <p>Near Hanuman Mandir, Vijayipur Road, Majhawaliya · हनुमान मंदिर के पास</p>
+    </div>
+    <a class="btn-gold" onclick="showTab('register',document.querySelectorAll('.nav-links a')[2])">Register Now →</a>
+  </div>
+
+</div>
+
+<!-- ══════════════ PLANS ══════════════ -->
+<div id="plans" class="tab-content">
+  <div class="section">
+    <div class="section-title">Membership Plans · सदस्यता शुल्क</div>
+    <div class="section-sub">Choose the plan that suits your schedule · अपनी सुविधा के अनुसार बैच चुनें</div>
+    <div class="sec-divider"></div>
+
+    <div class="plans-wrap">
+      <div class="plan-card featured">
+        <div class="plan-badge">⭐ Most Popular · सबसे लोकप्रिय</div>
+        <div class="plan-icon">🌅</div>
+        <div class="plan-name">Morning Batch</div>
+        <div class="plan-name-hi">मॉर्निंग बैच</div>
+        <div class="plan-time">⏰ 6:00 AM – 2:00 PM</div>
+        <div class="plan-price">₹600 <span>/ month</span></div>
+        <ul class="plan-features">
+          <li>6 AM to 2 PM study time</li>
+          <li>Full study room access</li>
+          <li>All books & reference material</li>
+          <li>Daily newspapers</li>
+          <li>Locker facility</li>
+          <li>Comfortable seating</li>
+        </ul>
+        <button class="plan-btn gold" onclick="showTab('register',document.querySelectorAll('.nav-links a')[2]);document.getElementById('planSelect').value='Morning Batch · ₹600/month (6 AM – 2 PM)'">Join Morning Batch · अभी जुड़ें</button>
+      </div>
+
+      <div class="plan-card">
+        <div class="plan-icon">🌙</div>
+        <div class="plan-name">Evening Batch</div>
+        <div class="plan-name-hi">इवनिंग बैच</div>
+        <div class="plan-time">⏰ 2:00 PM – 10:00 PM</div>
+        <div class="plan-price">₹450 <span>/ month</span></div>
+        <ul class="plan-features">
+          <li>2 PM to 10 PM study time</li>
+          <li>Full study room access</li>
+          <li>All books & reference material</li>
+          <li>Daily newspapers</li>
+          <li>Locker facility</li>
+          <li>Affordable fees</li>
+        </ul>
+        <button class="plan-btn" onclick="showTab('register',document.querySelectorAll('.nav-links a')[2]);document.getElementById('planSelect').value='Evening Batch · ₹450/month (2 PM – 10 PM)'">Join Evening Batch · अभी जुड़ें</button>
+      </div>
+    </div>
+
+    <div class="pay-box">
+      <div class="pay-title">💳 Online Fee Payment · ऑनलाइन शुल्क भुगतान</div>
+      <div class="pay-methods">
+        <div class="pay-method"><span class="pm-icon">📱</span>UPI / GPay<br>PhonePe</div>
+        <div class="pay-method"><span class="pm-icon">🏦</span>Net Banking<br>NEFT/RTGS</div>
+        <div class="pay-method"><span class="pm-icon">💳</span>Debit / Credit<br>Card</div>
+        <div class="pay-method"><span class="pm-icon">💵</span>Cash at<br>Counter</div>
+      </div>
+      <div class="pay-info">
+        📲 <strong>UPI / QR Code:</strong> Call <strong>8540060992</strong> to get UPI ID and QR Code for payment.<br>
+        भुगतान के लिए <strong>8540060992</strong> पर कॉल करें — UPI ID और QR कोड मिलेगा।
+      </div>
+    </div>
+
+    <div class="note-box">
+      💡 <strong>Note:</strong> Both plans include full access to the study room, books, and reading material. For any query or custom timing, please contact us at <strong>8540060992</strong>.<br>
+      दोनों योजनाओं में पुस्तकालय की सभी सुविधाएं शामिल हैं। किसी भी जानकारी के लिए कॉल करें।
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ REGISTER ══════════════ -->
+<div id="register" class="tab-content">
+  <div class="section">
+    <div class="section-title">Member Registration · सदस्य पंजीकरण</div>
+    <div class="section-sub">Fill in your details to join The Student Library Zone · सदस्य बनने के लिए फॉर्म भरें</div>
+    <div class="sec-divider"></div>
+
+    <div class="reg-form">
+      <div id="smsg" class="success-msg">
+        <div class="sm-icon">✅</div>
+        <h3>Registration Successful! · पंजीकरण सफल!</h3>
+        <p>Thank you for joining The Student Library Zone.<br>
+        हम जल्द ही <strong>8540060992</strong> पर आपसे संपर्क करेंगे।</p>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Full Name · पूरा नाम <span class="required">*</span></label>
+          <input type="text" id="fname" placeholder="Enter your full name">
+        </div>
+        <div class="form-group">
+          <label>Father's Name · पिता का नाम <span class="required">*</span></label>
+          <input type="text" id="fatname" placeholder="Father's full name">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Mobile Number · मोबाइल <span class="required">*</span></label>
+          <input type="tel" id="mob" placeholder="10-digit mobile number" maxlength="10">
+        </div>
+        <div class="form-group">
+          <label>WhatsApp Number · व्हाट्सएप</label>
+          <input type="tel" id="wa" placeholder="If different from mobile" maxlength="10">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Class / Course · कक्षा / कोर्स</label>
+          <input type="text" id="cls" placeholder="e.g. Class 10, B.A., BPSC Prep">
+        </div>
+        <div class="form-group">
+          <label>Date of Birth · जन्मतिथि</label>
+          <input type="date" id="dob">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Address · पता <span class="required">*</span></label>
+        <input type="text" id="addr" placeholder="Village / Mohalla, District, PIN Code">
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>ID Proof Type · पहचान पत्र</label>
+          <select id="idtype">
+            <option>Aadhaar Card · आधार कार्ड</option>
+            <option>Student ID Card</option>
+            <option>Voter ID · मतदाता पहचान पत्र</option>
+            <option>PAN Card · पैन कार्ड</option>
+            <option>Passport</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Select Plan · योजना चुनें <span class="required">*</span></label>
+          <select id="planSelect">
+            <option>Morning Batch · ₹600/month (6 AM – 2 PM)</option>
+            <option>Evening Batch · ₹450/month (2 PM – 10 PM)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Payment Method · भुगतान विधि</label>
+        <select id="paymethod">
+          <option>UPI / Google Pay / PhonePe</option>
+          <option>Net Banking / NEFT</option>
+          <option>Debit / Credit Card</option>
+          <option>Cash at Library Counter · काउंटर पर नकद</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Any Special Requirement · कोई विशेष जरूरत</label>
+        <textarea id="msg" rows="2" placeholder="Any message or requirement... (optional)"></textarea>
+      </div>
+
+      <button class="form-submit" id="submitBtn" onclick="doRegister()">
+        📝 Submit Registration · पंजीकरण जमा करें
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ CONTACT ══════════════ -->
+<div id="contact" class="tab-content">
+  <div class="section">
+    <div class="section-title">Contact Us · संपर्क करें</div>
+    <div class="section-sub">The Student Library Zone — always here for you · हम हमेशा आपकी सेवा में हैं</div>
+    <div class="sec-divider"></div>
+
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="cc-icon">📍</div>
+        <div>
+          <div class="cc-label">Address · पता</div>
+          <div class="cc-val">Majhawaliya, Vijayipur Road</div>
+          <div class="cc-val2">Near Hanuman Mandir · हनुमान मंदिर के पास</div>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="cc-icon">📞</div>
+        <div>
+          <div class="cc-label">Phone · फोन</div>
+          <div class="cc-val"><a href="tel:8540060992" style="color:#1a3a5c;text-decoration:none">8540060992</a></div>
+          <div class="cc-val2">Call anytime · कभी भी कॉल करें</div>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="cc-icon">💬</div>
+        <div>
+          <div class="cc-label">WhatsApp · व्हाट्सएप</div>
+          <div class="cc-val"><a href="https://wa.me/918540060992" style="color:#1a3a5c;text-decoration:none">8540060992</a></div>
+          <div class="cc-val2">Message us anytime · संदेश भेजें</div>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="cc-icon">🕌</div>
+        <div>
+          <div class="cc-label">Landmark · लैंडमार्क</div>
+          <div class="cc-val">Near Hanuman Mandir</div>
+          <div class="cc-val2">हनुमान मंदिर के पास, विजयीपुर रोड</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hours-box">
+      <div class="hours-title">🕐 Library Timings · पुस्तकालय समय</div>
+      <div class="hr-row"><span>Morning Batch · मॉर्निंग बैच</span><span class="open-b">6:00 AM – 2:00 PM</span></div>
+      <div class="hr-row"><span>Evening Batch · इवनिंग बैच</span><span class="open-b">2:00 PM – 10:00 PM</span></div>
+      <div class="hr-row"><span>Monday to Saturday · सोमवार से शनिवार</span><span class="open-b">Open · खुला</span></div>
+      <div class="hr-row"><span>Sunday · रविवार</span><span class="open-b">Open (limited) · सीमित</span></div>
+      <div class="hr-row"><span>Public Holidays · सार्वजनिक अवकाश</span><span class="closed-b">Closed · बंद</span></div>
+    </div>
+
+    <div class="map-box">
+      <div style="font-size:28px;margin-bottom:8px">🗺️</div>
+      <div style="font-size:16px;font-weight:600;color:#1a3a5c;margin-bottom:6px">Find Us on Google Maps</div>
+      <div style="font-size:13px;color:#888;margin-bottom:16px">Majhawaliya, Vijayipur Road, Near Hanuman Mandir</div>
+      <a href="https://maps.google.com/?q=Majhawaliya+Vijayipur+Road+Hanuman+Mandir" target="_blank" style="display:inline-block;background:#1a3a5c;color:#fff;padding:10px 22px;border-radius:9px;font-size:14px;font-weight:600;text-decoration:none;margin-bottom:10px">📍 Open in Google Maps →</a>
+      <br>
+      <a href="https://wa.me/918540060992?text=Hello%2C%20I%20want%20to%20join%20The%20Student%20Library%20Zone" target="_blank" style="display:inline-block;background:#25D366;color:#fff;padding:10px 22px;border-radius:9px;font-size:14px;font-weight:600;text-decoration:none">💬 WhatsApp Us →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <strong>THE STUDENT LIBRARY ZONE · स्टूडेंट लाइब्रेरी ज़ोन</strong>
+  Majhawaliya, Vijayipur Road, Near Hanuman Mandir<br>
+  📞 <a href="tel:8540060992">8540060992</a> &nbsp;|&nbsp;
+  💬 <a href="https://wa.me/918540060992">WhatsApp</a><br>
+  <span style="font-size:12px;color:#667;margin-top:6px;display:block">ज्ञान की राह पर आपका स्वागत है 📚 · Knowledge is the Key to Success</span>
+</footer>
+
+<!-- ── SCROLL TO TOP ── -->
+<button class="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">↑</button>
+
+<script>
+  function showTab(id, el) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    if (el && el.classList) el.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function doRegister() {
+    var n  = document.getElementById('fname').value.trim();
+    var fn = document.getElementById('fatname').value.trim();
+    var m  = document.getElementById('mob').value.trim();
+    var a  = document.getElementById('addr').value.trim();
+    if (!n || !fn || !m || !a) {
+      alert('Please fill all required (*) fields.\nकृपया सभी जरूरी (*) फ़ील्ड भरें।');
+      return;
+    }
+    if (m.length !== 10 || isNaN(m)) {
+      alert('Please enter a valid 10-digit mobile number.\nसही 10 अंकों का मोबाइल नंबर डालें।');
+      return;
+    }
+    document.getElementById('smsg').style.display = 'block';
+    document.getElementById('smsg').scrollIntoView({ behavior: 'smooth' });
+    var btn = document.getElementById('submitBtn');
+    btn.textContent = '✅ Registered Successfully! · पंजीकृत हो गए!';
+    btn.style.background = '#2e7d32';
+    btn.disabled = true;
+  }
+</script>
+</body>
+</html>
